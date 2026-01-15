@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TEXT TO SPEECH CONVERTER</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(45deg, #FFE0E9, #FFC2D4, #FF9EBB, #FF7AA2);
+      background-size: 200% 200%;
+      animation: gradientAnimation 10s ease infinite;
+    }
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .navbar {
+      background: #FFC2D4;
+      padding: 15px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+    .navbar-brand img {
+      width: 50px;
+      height: auto;
+      margin-right: 10px;
+    }
+    .hero {
+      margin-top: 40px;
+    }
+    h1 {
+      font-size: 36px;
+      font-weight: bold;
+      color: #2C2C54;
+      text-transform: uppercase;
+      background: linear-gradient(45deg, #FFB6C1, #FF85A2);
+      border: 4px solid black;
+      box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      display: inline-block;
+      padding: 15px 30px;
+    }
+    textarea {
+      width: 80%;
+      height: 150px;
+      border: 2px solid black;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 18px;
+      margin-top: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    .btn-custom {
+      background-color: #FF69B4;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s ease-in-out;
+    }
+    .btn-custom:hover {
+      background-color: #FF1493;
+    }
+    .btn-stop {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s ease-in-out;
+    }
+    .btn-stop:hover {
+      background-color: #c82333;
+    }
+    select {
+      margin-top: 20px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+    .section-title {
+      margin-top: 40px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    #dropArea {
+      border: 2px dashed black;
+      border-radius: 10px;
+      padding: 30px;
+      margin: 20px auto;
+      background-color: #f8f9fa;
+      width: 50%;
+      transition: 0.3s;
+      color: #333;
+    }
+    #dropArea.highlight {
+      background-color: #ffe6ef;
+      border-color: #ff69b4;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="home.html">
+        <img src="EYE.jpg" alt="Logo"> INSIGHTVOICE
+      </a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>TEXT TO SPEECH <span style="color:#FF0066;">CONVERTER</span></h1>
+
+    <textarea id="textToConvert" placeholder="Write here or upload a PDF..."></textarea>
+
+    <div>
+      <select id="languageSelect">
+        <option value="en-IN">English (India)</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="mr-IN">Marathi</option>
+        <option value="te-IN">Telugu</option>
+        <option value="ta-IN">Tamil</option>
+        <option value="kn-IN">Kannada</option>
+        <option value="ml-IN">Malayalam</option>
+        <option value="gu-IN">Gujarati</option>
+        <option value="pa-IN">Punjabi</option>
+      </select>
+    </div>
+
+    <button id="convertButton" class="btn-custom mt-3">CONVERT TO SPEECH</button>
+    <button id="stopButton" class="btn-stop">STOP SPEECH</button>
+
+    <div class="section-title">OR Upload PDF</div>
+    <input type="file" id="pdfInput" accept="application/pdf" class="form-control w-50 mx-auto mt-2" />
+
+    <div class="section-title">OR Drag and Drop PDF Below</div>
+    <div id="dropArea">Drop your PDF here</div>
+  </div>
+
+  <script>
+    let voices = [];
+
+    function loadVoices() {
+      voices = speechSynthesis.getVoices();
+    }
+
+    speechSynthesis.onvoiceschanged = loadVoices;
+
+    document.getElementById("convertButton").addEventListener("click", () => {
+      const text = document.getElementById("textToConvert").value.trim();
+      const lang = document.getElementById("languageSelect").value;
+
+      if (!text) {
+        alert("Please enter or upload some text.");
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang;
+      const voice = voices.find(v => v.lang === lang);
+      if (voice) utterance.voice = voice;
+
+      speechSynthesis.speak(utterance);
+    });
+
+    document.getElementById("stopButton").addEventListener("click", () => {
+      speechSynthesis.cancel(); // Stops current speech
+    });
+
+    async function readPDF(file) {
+      const fileReader = new FileReader();
+      fileReader.onload = async function () {
+        const typedArray = new Uint8Array(this.result);
+        const pdf = await pdfjsLib.getDocument(typedArray).promise;
+
+        let fullText = "";
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          const text = content.items.map(item => item.str).join(" ");
+          fullText += text + "\n";
+        }
+
+        document.getElementById("textToConvert").value = fullText.trim();
+      };
+      fileReader.readAsArrayBuffer(file);
+    }
+
+    document.getElementById("pdfInput").addEventListener("change", function () {
+      const file = this.files[0];
+      if (file && file.type === "application/pdf") {
+        readPDF(file);
+      } else {
+        alert("Please upload a valid PDF file.");
+      }
+    });
+
+    const dropArea = document.getElementById("dropArea");
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dropArea.addEventListener(eventName, e => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropArea.classList.add('highlight');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dropArea.addEventListener(eventName, e => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropArea.classList.remove('highlight');
+      });
+    });
+
+    dropArea.addEventListener('drop', e => {
+      const file = e.dataTransfer.files[0];
+      if (file && file.type === "application/pdf") {
+        readPDF(file);
+      } else {
+        alert("Please upload a valid PDF file.");
+      }
+    });
+  </script>
+
+</body>
+</html>

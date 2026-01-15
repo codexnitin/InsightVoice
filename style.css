@@ -1,0 +1,100 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+.hero {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #000000;
+    text-align: center;
+    padding: 20px;
+    animation: backgroundAnimation 6s infinite linear;
+    transition: background 1s ease-in-out;
+}
+
+/* Background Animation (Now 1s per transition) */
+@keyframes backgroundAnimation {
+    0% { background: linear-gradient(45deg, #FFE0E9, #FFC2D4); }
+    20% { background: linear-gradient(45deg, #FFC2D4, #FF9EBB); }
+    40% { background: linear-gradient(45deg, #FF9EBB, #FF7AA2); }
+    60% { background: linear-gradient(45deg, #FF7AA2, #E05780); }
+    80% { background: linear-gradient(45deg, #E05780, #B9375E); }
+    /*100% { background: linear-gradient(45deg, #B9375E, #8A2846); }*/
+}
+
+/* Styled h1 for "Converter" */
+.hero h1 {
+    font-size: 50px;
+    font-weight: 600;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    color: #2c2c54;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border: 3px solid black; /* Added black border */
+    display: inline-block;
+    border-radius: 10px;
+}
+
+.hero h1 span {
+    color: #ff006f;
+}
+
+textarea {
+    width: 600px;
+    height: 250px;
+    background: rgba(255, 224, 233, 0.2);
+    color: #000000;
+    font-size: 16px;
+    border: 2px solid rgba(255, 194, 212, 0.4);
+    outline: none;
+    padding: 20px;
+    border-radius: 15px;
+    resize: none;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease-in-out;
+}
+
+textarea::placeholder {
+    font-size: 16px;
+    color: #000; /* Changed to black */
+}
+
+textarea:focus {
+    background: rgba(255, 224, 233, 0.3);
+    border-color: #FF7AA2;
+}
+
+.row {
+    width: 600px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: center;
+}
+
+button {
+    background: linear-gradient(135deg, #FF7AA2, #E05780);
+    color: #000000;
+    font-size: 18px;
+    padding: 12px 35px;
+    border-radius: 50px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    box-shadow: 0px 5px 15px rgba(255, 120, 180, 0.3);
+    transition: all 0.3s ease-in-out;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #E05780, #B9375E);
+    transform: translateY(-3px);
+    box-shadow: 0px 8px 20px rgba(255, 120, 180, 0.4);
+}
