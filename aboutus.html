@@ -1,38 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>InsightVoice - About</title>
+  <title>InsightVoice - About Us</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+    
     body {
-      font-family: 'Poppins', sans-serif;
-      background-color: #FFE4E1;
+      font-family: 'Outfit', sans-serif;
+      background: #0f172a; /* Premium Slate Dark */
+      color: #f8fafc;
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    /* Background abstract glow */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+      opacity: 0.6;
+      animation: pulse 8s infinite alternate;
+    }
+    body::before {
+      width: 500px;
+      height: 500px;
+      background: rgba(139, 92, 246, 0.4); /* Violet glow */
+      top: -150px;
+      left: -150px;
+    }
+    body::after {
+      width: 600px;
+      height: 600px;
+      background: rgba(56, 189, 248, 0.3); /* Cyan glow */
+      bottom: -200px;
+      right: -150px;
+      animation-delay: 4s;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.5; }
+      100% { transform: scale(1.1); opacity: 0.8; }
     }
 
     .navbar {
-      background: linear-gradient(to right, #FFC2D4, #FFB6C1);
+      background: rgba(15, 23, 42, 0.6) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 15px 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .navbar-brand {
+      color: white !important;
+      font-weight: 800;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    
+    .navbar-brand img {
+      width: 45px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .nav-link {
+        color: #e2e8f0 !important;
+        font-weight: 600;
+        transition: color 0.3s ease;
+    }
+    
+    .nav-link:hover {
+        color: #38bdf8 !important;
+    }
+
+    .navbar-toggler {
+        border-color: rgba(255,255,255,0.2);
+    }
+    .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
 
     .featurette {
       padding: 80px 0;
+      background: rgba(30, 41, 59, 0.3);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      margin: 40px 0;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding-left: 30px;
+      padding-right: 30px;
     }
 
     .featurette h2 {
-      font-weight: 600;
+      font-weight: 800;
+      font-size: 40px;
+      margin-bottom: 25px;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #a855f7, #60a5fa, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-muted {
+      color: #94a3b8 !important;
+      font-weight: 300;
+      font-size: 24px;
+      display: block;
+      margin-top: 10px;
+    }
+
+    .lead {
+      color: #cbd5e1;
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 18px;
     }
 
     .featurette img {
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-      transition: transform 0.3s;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      border: 1px solid rgba(255,255,255,0.1);
     }
 
     .featurette img:hover {
-      transform: scale(1.05);
+      transform: scale(1.03) translateY(-10px);
+      box-shadow: 0 30px 60px rgba(139, 92, 246, 0.2);
     }
   </style>
 </head>
@@ -41,53 +147,49 @@
   <nav class="navbar navbar-expand-lg">
     <div class="container-fluid">
       <a class="navbar-brand" href="home.html">
-        <img src="EYE.jpg" alt="Bootstrap" width="60" height="50"> INSIGHTVOICE
+        <img src="EYE.jpg" alt="Logo"> INSIGHTVOICE
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="texttospeech.html">Text to Speech</a></li>
-          <li class="nav-item"><a class="nav-link" href="imagetospeech.html">Image to Speech</a></li>
-          <li class="nav-item"><a class="nav-link" href="aboutus.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="texttospeech.html">TEXT TO SPEECH</a></li>
+          <li class="nav-item"><a class="nav-link" href="imagetospeech.html">IMAGE TO SPEECH</a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutus.html">ABOUT US</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <div class="container">
-    <div class="row featurette text-center">
-      <div class="col-md-7 mx-auto">
-        <h2>What is INSIGHTVOICE? <span class="text-muted">What are we going to do in it?</span></h2>
+  <div class="container my-5">
+    <div class="row featurette align-items-center">
+      <div class="col-md-7">
+        <h2>What is <span class="text-gradient">INSIGHTVOICE?</span><span class="text-muted">What are we going to do in it?</span></h2>
         <p class="lead">Text-to-speech is an AI-based system that converts text into speech. It uses Natural Language Processing and Digital Signal Processing to achieve its goal. It was developed using JavaScript and is compatible with various speech synthesis libraries.</p>
       </div>
-      <div class="col-md-5 text-center mx-auto">
-        <img src="one.jpg" class="img-fluid">
+      <div class="col-md-5">
+        <img src="one.jpg" class="img-fluid" alt="InsightVoice demo">
       </div>
     </div>
-  </div>
 
-  <div class="container">
-    <div class="row featurette">
-      <div class="col-md-7 order-md-2">
-        <h2>Why is it important? <span class="text-muted">Why do we need it?</span></h2>
+    <div class="row featurette align-items-center">
+      <div class="col-md-7 order-md-2 ps-md-5">
+        <h2>Why is it <span class="text-gradient">important?</span><span class="text-muted">Why do we need it?</span></h2>
         <p class="lead">TTS technology supports accessibility, making digital content inclusive for visually impaired users and individuals with reading challenges. It also improves multitasking efficiency and enhances the overall user experience.</p>
       </div>
-      <div class="col-md-5">
-        <img src="two.jpg" class="img-fluid">
+      <div class="col-md-5 order-md-1">
+        <img src="two.jpg" class="img-fluid" alt="Importance">
       </div>
     </div>
-  </div>
 
-  <div class="container">
-    <div class="row featurette text-center">
-      <div class="col-md-7 mx-auto">
-        <h2>What are its advantages? <span class="text-muted">How will it help visually impaired people?</span></h2>
+    <div class="row featurette align-items-center">
+      <div class="col-md-7">
+        <h2>What are its <span class="text-gradient">advantages?</span><span class="text-muted">How will it help visually impaired people?</span></h2>
         <p class="lead">Our user-friendly text-to-speech website enables visually impaired users to access digital content effortlessly, improving accessibility and independence. It ensures equal access to information with a seamless and intuitive interface.</p>
       </div>
-      <div class="col-md-5 text-center mx-auto">
-        <img src="three.jpg" class="img-fluid">
+      <div class="col-md-5">
+        <img src="three.jpg" class="img-fluid" alt="Advantages">
       </div>
     </div>
   </div>

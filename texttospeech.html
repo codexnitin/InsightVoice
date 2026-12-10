@@ -7,108 +7,279 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+    
     body {
-      font-family: Arial, sans-serif;
+      font-family: 'Outfit', sans-serif;
       text-align: center;
-      background: linear-gradient(45deg, #FFE0E9, #FFC2D4, #FF9EBB, #FF7AA2);
-      background-size: 200% 200%;
-      animation: gradientAnimation 10s ease infinite;
+      background: #0f172a; /* Premium Slate Dark */
+      color: #f8fafc;
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
     }
-    @keyframes gradientAnimation {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    
+    /* Background abstract glow */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+      opacity: 0.6;
+      animation: pulse 8s infinite alternate;
     }
+    body::before {
+      width: 500px;
+      height: 500px;
+      background: rgba(139, 92, 246, 0.4); /* Violet glow */
+      top: -150px;
+      left: -150px;
+    }
+    body::after {
+      width: 600px;
+      height: 600px;
+      background: rgba(56, 189, 248, 0.3); /* Cyan glow */
+      bottom: -200px;
+      right: -150px;
+      animation-delay: 4s;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.5; }
+      100% { transform: scale(1.1); opacity: 0.8; }
+    }
+
     .navbar {
-      background: #FFC2D4;
-      padding: 15px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    }
-    .navbar-brand img {
-      width: 50px;
-      height: auto;
-      margin-right: 10px;
-    }
-    .hero {
-      margin-top: 40px;
-    }
-    h1 {
-      font-size: 36px;
-      font-weight: bold;
-      color: #2C2C54;
-      text-transform: uppercase;
-      background: linear-gradient(45deg, #FFB6C1, #FF85A2);
-      border: 4px solid black;
-      box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
-      border-radius: 10px;
-      display: inline-block;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       padding: 15px 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
+    
+    .navbar-brand {
+      color: white !important;
+      font-weight: 800;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    
+    .navbar-brand img {
+      width: 45px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    
+    .hero {
+      margin: 60px auto;
+      max-width: 800px;
+      padding: 50px;
+      background: rgba(30, 41, 59, 0.4); /* Glassmorphism Panel */
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    
+    h1 {
+      font-size: 46px;
+      font-weight: 800;
+      margin-bottom: 35px;
+      background: linear-gradient(135deg, #a855f7, #60a5fa, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+      filter: drop-shadow(0 2px 10px rgba(168, 85, 247, 0.2));
+    }
+    
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin-top: 20px;
+    }
+    
     textarea {
-      width: 80%;
-      height: 150px;
-      border: 2px solid black;
-      border-radius: 10px;
-      padding: 10px;
+      width: 100%;
+      height: 200px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 24px;
       font-size: 18px;
-      margin-top: 20px;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      color: #f8fafc;
+      font-family: inherit;
+      resize: none;
+      transition: all 0.3s ease;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
     }
-    .btn-custom {
-      background-color: #FF69B4;
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 5px;
-      font-size: 16px;
-      font-weight: bold;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.3s ease-in-out;
+    
+    textarea:focus {
+      outline: none;
+      border-color: #a855f7;
+      box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15), inset 0 2px 10px rgba(0,0,0,0.2);
     }
-    .btn-custom:hover {
-      background-color: #FF1493;
-    }
-    .btn-stop {
-      background-color: #dc3545;
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      margin-top: 10px;
-      border-radius: 5px;
-      font-size: 16px;
-      font-weight: bold;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.3s ease-in-out;
-    }
-    .btn-stop:hover {
-      background-color: #c82333;
-    }
+    
     select {
-      margin-top: 20px;
-      padding: 10px;
+      width: 100%;
+      padding: 18px 24px;
       font-size: 16px;
-      border-radius: 5px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      color: #f8fafc;
+      appearance: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.3s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 20px center;
+      background-size: 20px;
     }
+    
+    select:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+    }
+
+    select option {
+      background: #1e293b;
+      color: white;
+      padding: 10px;
+    }
+    
+    .buttons-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    
+    .btn-custom {
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      flex: 1;
+      box-shadow: 0 10px 20px -10px rgba(139, 92, 246, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-custom::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 50%; height: 100%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+      transform: skewX(-20deg);
+      transition: 0.5s;
+    }
+    
+    .btn-custom:hover::after {
+      left: 150%;
+    }
+    
+    .btn-custom:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px -10px rgba(139, 92, 246, 0.8);
+    }
+    
+    .btn-stop {
+      background: rgba(239, 68, 68, 0.1);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 16px 32px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .btn-stop:hover {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #f87171;
+      box-shadow: 0 10px 20px -10px rgba(239, 68, 68, 0.4);
+    }
+    
     .section-title {
-      margin-top: 40px;
-      font-size: 22px;
-      font-weight: bold;
+      position: relative;
+      margin: 40px 0 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
     }
+    
+    .section-title::before, .section-title::after {
+      content: "";
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      flex: 1;
+    }
+    
     #dropArea {
-      border: 2px dashed black;
-      border-radius: 10px;
-      padding: 30px;
-      margin: 20px auto;
-      background-color: #f8f9fa;
-      width: 50%;
-      transition: 0.3s;
-      color: #333;
+      border: 2px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 50px 30px;
+      background: rgba(15, 23, 42, 0.4);
+      transition: all 0.3s ease;
+      color: #94a3b8;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
     }
+    
+    #dropArea svg {
+      color: #8b5cf6;
+      transition: transform 0.3s ease;
+    }
+    
+    #dropArea:hover svg, #dropArea.highlight svg {
+      transform: translateY(-5px);
+      color: #38bdf8;
+    }
+    
     #dropArea.highlight {
-      background-color: #ffe6ef;
-      border-color: #ff69b4;
+      background: rgba(56, 189, 248, 0.05);
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.1);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .upload-label {
+      color: #38bdf8;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .upload-label:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -123,11 +294,11 @@
   </nav>
 
   <div class="hero">
-    <h1>TEXT TO SPEECH <span style="color:#FF0066;">CONVERTER</span></h1>
+    <h1>Text to Speech <span style="font-weight: 300;">Converter</span></h1>
 
-    <textarea id="textToConvert" placeholder="Write here or upload a PDF..."></textarea>
+    <div class="control-group">
+      <textarea id="textToConvert" placeholder="Type your text here, or drag & drop a PDF below..."></textarea>
 
-    <div>
       <select id="languageSelect">
         <option value="en-IN">English (India)</option>
         <option value="hi-IN">Hindi</option>
@@ -139,16 +310,26 @@
         <option value="gu-IN">Gujarati</option>
         <option value="pa-IN">Punjabi</option>
       </select>
+      
+      <div class="buttons-container">
+        <button id="convertButton" class="btn-custom">CONVERT TO SPEECH</button>
+        <button id="stopButton" class="btn-stop">STOP SPEECH</button>
+      </div>
     </div>
 
-    <button id="convertButton" class="btn-custom mt-3">CONVERT TO SPEECH</button>
-    <button id="stopButton" class="btn-stop">STOP SPEECH</button>
-
-    <div class="section-title">OR Upload PDF</div>
-    <input type="file" id="pdfInput" accept="application/pdf" class="form-control w-50 mx-auto mt-2" />
-
-    <div class="section-title">OR Drag and Drop PDF Below</div>
-    <div id="dropArea">Drop your PDF here</div>
+    <div class="section-title">OR</div>
+    
+    <label for="pdfInput" id="dropArea">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="12" y1="18" x2="12" y2="12"></line>
+        <line x1="9" y1="15" x2="15" y2="15"></line>
+      </svg>
+      <div style="font-size: 16px; margin-top: 5px; color: #f8fafc;"><span class="upload-label">Browse</span> or drag your PDF Document</div>
+      <div style="font-size: 13px; color: #64748b;">It will automatically extract text</div>
+    </label>
+    <input type="file" id="pdfInput" accept="application/pdf" />
   </div>
 
   <script>
@@ -158,21 +339,56 @@
       voices = speechSynthesis.getVoices();
     }
 
-    speechSynthesis.onvoiceschanged = loadVoices;
+    // Call loadVoices immediately to fetch already available voices
+    loadVoices();
+    
+    // Also listen for voice changes (required for some browsers like Chrome)
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = loadVoices;
+    }
 
-    document.getElementById("convertButton").addEventListener("click", () => {
-      const text = document.getElementById("textToConvert").value.trim();
+    document.getElementById("convertButton").addEventListener("click", async () => {
+      const originalText = document.getElementById("textToConvert").value.trim();
       const lang = document.getElementById("languageSelect").value;
+      const targetLangCode = lang.split("-")[0]; // extract 'hi' from 'hi-IN'
 
-      if (!text) {
+      if (!originalText) {
         alert("Please enter or upload some text.");
         return;
       }
 
-      const utterance = new SpeechSynthesisUtterance(text);
+      let textToSpeak = originalText;
+
+      // Translate text if a language other than English is selected
+      if (targetLangCode !== "en") {
+        try {
+          // Temporarily show a loading text on the button
+          const btn = document.getElementById("convertButton");
+          const originalBtnText = btn.innerText;
+          btn.innerText = "TRANSLATING...";
+
+          const response = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(originalText)}&langpair=en|${targetLangCode}`);
+          const data = await response.json();
+          if (data && data.responseData && data.responseData.translatedText) {
+             textToSpeak = data.responseData.translatedText;
+          }
+          
+          btn.innerText = originalBtnText; // Restore button text
+        } catch (error) {
+          console.error("Translation error:", error);
+          // Failsafe: fall back to speaking original text
+        }
+      }
+
+      const utterance = new SpeechSynthesisUtterance(textToSpeak);
       utterance.lang = lang;
-      const voice = voices.find(v => v.lang === lang);
-      if (voice) utterance.voice = voice;
+      
+      // Find a voice that matches the selected language (case insensitive and partial match)
+      const voice = voices.find(v => v.lang.toLowerCase().includes(lang.toLowerCase()) || lang.toLowerCase().includes(v.lang.toLowerCase()));
+      
+      if (voice) {
+        utterance.voice = voice;
+      }
 
       speechSynthesis.speak(utterance);
     });
